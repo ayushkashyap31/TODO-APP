@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo App</title>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex justify-center pt-10">
+
+  <div
+    x-data="todoApp()"
+    class="bg-white p-6 rounded-xl shadow-lg w-full max-w-md"
+  >
+
+    <h1 class="text-3xl font-bold text-center mb-6">
+      Todo App
+    </h1>
+
+    <!-- Input Section -->
+    <div class="space-y-3">
+
+      <input
+        type="text"
+        x-model="newTodo"
+        @keyup.enter="addTodo()"
+        placeholder="Enter a task..."
+        class="w-full border rounded-lg px-3 py-2"
+      >
+
+      <select
+        x-model="priority"
+        class="w-full border rounded-lg px-3 py-2"
+      >
+        <option>High</option>
+        <option selected>Medium</option>
+        <option>Low</option>
+      </select>
+
+      <button
+        @click="addTodo()"
+        class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg"
+      >
+        Add Task
+      </button>
+
+    </div>
+
+    <!-- Todo List -->
+    <div class="mt-6">
+
+      <template x-for="todo in todos" :key="todo.id">
+
+        <div class="flex justify-between items-center border-b py-3">
+
+          <div class="flex items-start gap-3">
+
+            <input
+              type="checkbox"
+              x-model="todo.done"
+              class="mt-1"
+            >
+
+            <div>
+
+              <!-- Display Mode -->
+              <span
+                x-show="!todo.editing"
+                x-text="todo.text"
+                :class="todo.done ? 'line-through text-gray-400' : ''"
+              ></span>
+
+              <!-- Edit Mode -->
+              <input
+                x-show="todo.editing"
+                x-model="todo.text"
+                class="border rounded px-2 py-1"
+              >
+
+              <!-- Priority Badge -->
+              <div class="mt-2">
+
+                <span
+                  x-show="todo.priority === 'High'"
+                  class="bg-red-100 text-red-700 px-2 py-1 rounded text-sm"
+                >
+                  🔴 High
+                </span>
+
+                <span
+                  x-show="todo.priority === 'Medium'"
+                  class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded text-sm"
+                >
+                  🟡 Medium
+                </span>
+
+                <span
+                  x-show="todo.priority === 'Low'"
+                  class="bg-green-100 text-green-700 px-2 py-1 rounded text-sm"
+                >
+                  🟢 Low
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="flex gap-2">
+
+            <button
+              x-show="!todo.editing"
+              @click="todo.editing = true"
+              class="bg-yellow-500 text-white px-3 py-1 rounded"
+            >
+              Edit
+            </button>
+
+            <button
+              x-show="todo.editing"
+              @click="todo.editing = false"
+              class="bg-green-500 text-white px-3 py-1 rounded"
+            >
+              Save
+            </button>
+
+            <button
+              @click="deleteTodo(todo.id)"
+              class="bg-red-500 text-white px-3 py-1 rounded"
+            >
+              Delete
+            </button>
+
+          </div>
+
+        </div>
+
+      </template>
+
+      <p
+        x-show="todos.length === 0"
+        class="text-center text-gray-500 mt-4"
+      >
+        No tasks yet 🚀
+      </p>
+
+    </div>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+
+</body>
+</html>
+
